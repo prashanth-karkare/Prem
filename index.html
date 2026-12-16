@@ -153,16 +153,40 @@
 
     // Address is joined here so it is not written out on the page
     const address = ['computermydell09', 'gmail.com'].join('@');
-    const compose = (subject, body) =>
-      'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
-    document.getElementById('mail').href = compose('Portfolio enquiry', 'Hi Prashanth,');
+    // Phones open the email app; computers open Gmail compose in a new tab
+    const mail = document.getElementById('mail');
+    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      mail.href = 'mailto:' + address + '?subject=Portfolio%20enquiry';
+    } else {
+      mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address) + '&su=Portfolio%20enquiry';
+      mail.target = '_blank';
+      mail.rel = 'noopener';
+    }
 
-    document.getElementById('form').addEventListener('submit', e => {
+    // Send message: FormSubmit emails it to me, so no server or email app is needed
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value;
-      location.href = compose('Portfolio message', v('message') + '\n\nFrom: ' + v('name') + ' (' + v('email') + ')');
-      document.getElementById('status').textContent = 'Your email app should open. Press Send there to finish.';
+      const button = form.querySelector('button');
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/' + address, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: v('name'), email: v('email'), message: v('message'), _subject: 'New portfolio message' })
+        });
+        const data = await res.json();
+        if (String(data.success) !== 'true') throw new Error(data.message);
+        form.reset();
+        status.textContent = 'Message sent. Thank you!';
+      } catch {
+        status.textContent = 'Could not send. Please use Contact Prashanth above.';
+      }
+      button.disabled = false;
     });
   </script>
 </body>
