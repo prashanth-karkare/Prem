@@ -105,7 +105,7 @@
   <section id="contact">
     <h2>Contact Me</h2>
     <div class="tiles">
-      <a id="mail" href="#contact" target="_blank" rel="noopener"><strong>Contact Prashanth</strong>Write to me on Gmail</a>
+      <a id="mail" href="#contact"><strong>Contact Prashanth</strong>Send me an email</a>
       <a href="https://www.linkedin.com/in/karkare-prashanth-4109681a0" target="_blank" rel="noopener"><strong>LinkedIn</strong>Connect with me</a>
       <a href="https://github.com/prashanth-karkare" target="_blank" rel="noopener"><strong>GitHub</strong>See my code</a>
     </div>
@@ -151,34 +151,19 @@
     window.addEventListener('hashchange', openPage);
     openPage();
 
-    const form = document.getElementById('form');
-    const status = document.getElementById('status');
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const v = id => document.getElementById(id).value;
-      status.textContent = 'Sending…';
-      try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: v('name'), email: v('email'), message: v('message') })
-        });
-        if (res.status === 422) {
-          status.textContent = 'Please enter a full email ID, like name@gmail.com.';
-          return;
-        }
-        if (!res.ok) throw new Error();
-        form.reset();
-        status.textContent = 'Message received. Thank you!';
-      } catch {
-        status.textContent = 'Could not send. Please use Contact Prashanth above.';
-      }
-    });
-
     // Address is joined here so it is not written out on the page
     const address = ['computermydell09', 'gmail.com'].join('@');
-    document.getElementById('mail').href =
-      'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address) + '&su=Portfolio%20enquiry';
+    const compose = (subject, body) =>
+      'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    document.getElementById('mail').href = compose('Portfolio enquiry', 'Hi Prashanth,');
+
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value;
+      location.href = compose('Portfolio message', v('message') + '\n\nFrom: ' + v('name') + ' (' + v('email') + ')');
+      document.getElementById('status').textContent = 'Your email app should open. Press Send there to finish.';
+    });
   </script>
 </body>
 </html>
