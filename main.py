@@ -2,9 +2,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 BASE = Path(__file__).parent
@@ -35,6 +34,19 @@ def style():
     return FileResponse(BASE / "style.css")
 
 
-# Only the media folders are public, so your code and messages stay private
-for folder in ["College", "Job", "Language and hbbies", "My pics", "projects"]:
-    app.mount(f"/{folder}", StaticFiles(directory=BASE / folder), name=folder)
+# Only these files are public, so your code and messages stay private
+MEDIA = {
+    "Ani.mp4", "College LOGO.png", "Hackathon.jpg", "Hobbies.jpg", "Intouch CX.jpg", "Logo.jpg",
+    "My pic.jpeg", "Teleperformance.jpg", "Waste food.jpg", "hospital.png", "language.png",
+}
+FOLDERS = ["", "College", "Job", "Language and hbbies", "My pics", "projects"]
+
+
+@app.get("/{name}")
+def media(name: str):
+    if name in MEDIA:
+        for folder in FOLDERS:  # works with or without folders
+            path = BASE / folder / name
+            if path.is_file():
+                return FileResponse(path)
+    raise HTTPException(status_code=404)
