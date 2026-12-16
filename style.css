@@ -1,0 +1,93 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Rajdhani', Verdana, sans-serif; font-size: 1.1rem; line-height: 1.6; color: #fff; text-align: center; min-height: 100vh; background: linear-gradient(-45deg, #8e2c3b, #6b6b78, #a63a48, #7d7d89) fixed; background-size: 400% 400%; animation: colours 15s ease infinite; }
+
+
+#intro { position: fixed; inset: 0; z-index: 10; background: #6b6b78; transition: opacity .8s, visibility .8s; }
+#intro.done { opacity: 0; visibility: hidden; }
+#intro video { width: 100%; height: 100%; object-fit: contain; }
+#skip { position: absolute; right: 20px; bottom: 20px; padding: 8px 20px; border: 0; border-radius: 20px; cursor: pointer; }
+
+h1, h2, h3, nav a { font-family: 'Orbitron', Verdana, sans-serif; }
+h1, h2 { background: linear-gradient(90deg, #ffb3ba, #ffffff, #ffb3ba); background-size: 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+h2 { margin: 30px 0 20px; }
+h3 { color: #ffd9dc; font-size: 1.05rem; }
+a { color: #ffd9dc; }
+
+/* Shining navigation */
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 10px; background: rgba(120,38,52,.95); }
+nav a { flex: 1; position: relative; overflow: hidden; padding: 12px 2px; border: 1px solid #e5dadd; border-radius: 40px; color: #fff; font-size: .7rem; text-decoration: none; }
+nav a::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); animation: sweep 3s infinite; }
+nav a.active, nav a:hover { border-color: #ffb3ba; color: #fff; box-shadow: 0 0 14px #ffb3ba; }
+
+section { display: none; min-height: calc(100vh - 70px); padding: 40px 5%; }
+section.open { display: block; animation: open .6s ease; }
+
+.me { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #ffb3ba; }
+.college img { height: 40px; vertical-align: middle; margin-right: 8px; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.card, .job { background: rgba(255,255,255,.13); border: 1px solid #d8c6c9; border-radius: 16px; overflow: hidden; padding-bottom: 20px; }
+.card { flex: 1 1 280px; }
+.card img { width: 100%; height: 180px; object-fit: cover; }
+.card h3, .card p, .job h3, .job p, .job ul { padding: 10px 16px 0; }
+.badge { display: inline-block; margin-top: 12px; padding: 3px 14px; border-radius: 20px; background: #a32d3a; color: #fff; }
+.banner { width: 100%; max-height: 260px; object-fit: cover; border-radius: 16px; margin-top: 30px; }
+.job { margin-bottom: 30px; }
+.job ul { list-style: none; }
+.photo { height: 200px; background-size: cover; background-position: center; }
+
+.next, form button { display: inline-block; margin-top: 30px; padding: 10px 26px; border: 1px solid #ffb3ba; border-radius: 30px; background: transparent; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.next:hover, form button:hover { background: #a32d3a; }
+
+/* Contact tiles */
+.tiles { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 720px; margin: auto; }
+.tiles a { flex: 1 1 200px; padding: 18px; border: 1px solid #d8c6c9; border-radius: 14px; background: rgba(255,255,255,.13); color: #fff; text-decoration: none; }
+.tiles a:hover { border-color: #ffb3ba; }
+.tiles strong { display: block; color: #ffd9dc; }
+form { max-width: 420px; margin: 30px auto 0; }
+input, textarea { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid #d8c6c9; border-radius: 10px; background: rgba(255,255,255,.15); color: #fff; font: inherit; }
+.thanks { margin-top: 40px; font-family: 'Great Vibes', cursive; font-size: 2.3rem; color: #ffe3e5; text-shadow: 0 0 10px #a32d3a; }
+
+.reveal { transition: opacity .8s, transform .8s; }
+.reveal.hidden { opacity: 0; transform: translateY(40px); }
+.reveal.hidden.show { opacity: 1; transform: none; }
+
+@keyframes colours { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes shine { to { background-position: 200%; } }
+@keyframes sweep { 60%, 100% { left: 130%; } }
+@keyframes open { from { opacity: 0; transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) { * , *::before, *::after { animation: none !important; transition: none !important; } }
+
+input::placeholder, textarea::placeholder { color: #f0e4e6; }
+
+/* Clean, professional light theme */
+html { scrollbar-gutter: stable; }
+body { color: #26262e; background: linear-gradient(160deg, #f7f5f6, #e9eaee) fixed; animation: none; }
+h1, h2 { background: none; color: #8e2c3b; animation: none; }
+h1 { font-family: 'Rajdhani', Verdana, sans-serif; font-size: 2.2rem; color: #26262e; }
+h3, a { color: #8e2c3b; }
+section { max-width: 960px; margin: 0 auto; }
+section.open { animation: appear .5s ease; }
+nav { justify-content: center; background: #8e2c3b; }
+nav a { max-width: 180px; color: #fff; }
+.me { border-color: #8e2c3b; }
+.card, .job, .tiles a { background: #fff; border-color: #e0d8da; color: #26262e; box-shadow: 0 6px 18px rgba(60,30,40,.1); }
+.tiles strong { color: #8e2c3b; }
+input, textarea { background: #fff; border-color: #cfc5c8; color: #26262e; }
+input::placeholder, textarea::placeholder { color: #77727a; }
+.next, form button { background: #8e2c3b; border-color: #8e2c3b; color: #fff; }
+.thanks { color: #8e2c3b; text-shadow: none; }
+
+/* Pictures: shown whole, not stretched, with a gentle float */
+.card img, .banner, .photo { display: block; width: 80%; max-width: 340px; height: 190px; margin: 18px auto 0; border-radius: 12px; animation: drift 5s ease-in-out infinite; }
+.card img, .banner { object-fit: contain; }
+.photo { background-size: contain; background-repeat: no-repeat; }
+.card img:hover, .banner:hover, .photo:hover { scale: 1.06; }
+.card img, .banner, .photo { transition: scale .4s; }
+
+@keyframes drift { 50% { translate: 0 -8px; } }
+@keyframes appear { from { opacity: 0; } }
+
+/* One normal, professional font everywhere */
+body, h1, h2, h3, nav a, input, textarea, button, .thanks { font-family: "Segoe UI", Arial, sans-serif; }
+nav a { font-size: .95rem; }
+.thanks { font-size: 1.2rem; }

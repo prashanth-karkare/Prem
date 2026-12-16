@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karkare Prashanth | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="intro">
+    <video id="introVideo" src="My%20pics/Ani.mp4" autoplay muted loop playsinline></video>
+    <button id="skip" type="button">Skip</button>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#experience">Work</a>
+    <a href="#interests">Hobbies</a>
+    <a  href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <img class="me" src="My%20pics/My%20pic.jpeg" alt="Karkare Prashanth">
+    <h1>Karkare Prashanth</h1>
+    <p>B.Tech in Computer Science &amp; Engineering</p>
+    <p class="college">
+      <img src="College/College%20LOGO.png" alt="College logo">
+      St. Peter’s Engineering College, Hyderabad | 2021 – 2025
+    </p>
+
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="projects/hospital.png" alt="Health care project">
+        <h3>Health Care Management System (2021)</h3>
+        <p>Developed a web-based hospital front-office system to streamline patient management and secure records.</p>
+        <span class="badge">Hackathon winner</span>
+      </article>
+      <article class="card reveal">
+        <img src="projects/Waste%20food.jpg" alt="Food waste project">
+        <h3>Food Waste Management System (2022)</h3>
+        <p>Designed a web application to track and monitor food waste with real-time analytics.</p>
+        <span class="badge">Hackathon participant</span>
+      </article>
+    </div>
+    <img class="banner reveal" src="projects/Hackathon.jpg" alt="Hackathon">
+    <a class="next" href="#experience">Next: My Experience →</a>
+  </section>
+
+  <section id="experience">
+    <h2>My Experience</h2>
+
+    <article class="job reveal">
+      <div class="photo" style="background-image:url('Job/Teleperformance.jpg')"></div>
+      <h3>Customer Support Associate – Chat Process (Global Process)</h3>
+      <p class="when">Teleperformance | Aug 2026 – Present</p>
+      <ul>
+        <li>Provide chat-based support for global customers</li>
+        <li>Resolve queries and improve satisfaction</li>
+        <li>Manage high-volume interactions efficiently</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
+      <div class="photo" style="background-image:url('Job/Intouch%20CX.jpg')"></div>
+      <h3>Customer Support Associate – Chat Process (US Process)</h3>
+      <p class="when">InTouch CX, Hyderabad | Oct 2025 – Mar 2026</p>
+      <ul>
+        <li>Provided chat-based support for US customers</li>
+        <li>Resolved queries and improved satisfaction</li>
+        <li>Managed high-volume interactions efficiently</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
+      <div class="photo" style="background-image:url('Job/Logo.jpg')"></div>
+      <h3>Financial Advisor</h3>
+      <p class="when">ICCS, Hyderabad | Mar 2021 – Sep 2021</p>
+      <ul>
+        <li>Provided financial consulting services and guided clients in investment strategies</li>
+        <li>Developed risk assessment models for better decision-making</li>
+      </ul>
+    </article>
+    <a class="next" href="#interests">Next: Hobbies →</a>
+  </section>
+
+  <section id="interests">
+    <h2>Languages, Hobbies and Interests</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="Language%20and%20hbbies/language.png" alt="Languages">
+        <h3>Languages</h3>
+        <p>English, Hindi, Telugu, Kannada, Marathi</p>
+      </article>
+      <article class="card reveal">
+        <img src="Language%20and%20hbbies/Hobbies.jpg" alt="Hobbies">
+        <h3>Hobbies and Interests</h3>
+        <p>Technical writing, volunteering and community service, music, sports and travelling</p>
+      </article>
+    </div>
+    <a class="next" href="#contact">Next: Contact Me →</a>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="tiles">
+      <a id="mail" href="#contact" target="_blank" rel="noopener"><strong>Contact Prashanth</strong>Write to me on Gmail</a>
+      <a href="https://www.linkedin.com/in/karkare-prashanth-4109681a0" target="_blank" rel="noopener"><strong>LinkedIn</strong>Connect with me</a>
+      <a href="https://github.com/prashanth-karkare" target="_blank" rel="noopener"><strong>GitHub</strong>See my code</a>
+    </div>
+    <form id="form">
+        <input id="name" placeholder="Your name" aria-label="Your name" required>
+        <input id="email" type="email" placeholder="Your email ID" aria-label="Your email ID" required>
+        <textarea id="message" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
+        <button type="submit">Send message</button>
+      </form>
+      <p id="status" role="status"></p>
+      <p class="thanks">Thanks for scrolling through my story. The next chapter could be with you.</p>
+    
+  </section>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const video = document.getElementById('introVideo');
+    const closeIntro = () => intro.classList.add('done');
+
+    video.addEventListener('error', closeIntro);
+    document.getElementById('skip').addEventListener('click', () => {
+      video.pause();
+      closeIntro();
+    });
+
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('show', e.isIntersecting));
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('hidden');
+      watcher.observe(el);
+    });
+
+    const pages = document.querySelectorAll('section');
+    const links = document.querySelectorAll('nav a');
+    function openPage() {
+      const id = [...pages].some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+      pages.forEach(p => p.classList.toggle('open', p.id === id));
+      links.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', openPage);
+    openPage();
+
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = id => document.getElementById(id).value;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: v('name'), email: v('email'), message: v('message') })
+        });
+        if (res.status === 422) {
+          status.textContent = 'Please enter a full email ID, like name@gmail.com.';
+          return;
+        }
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Message received. Thank you!';
+      } catch {
+        status.textContent = 'Could not send. Please use Contact Prashanth above.';
+      }
+    });
+
+    // Address is joined here so it is not written out on the page
+    const address = ['computermydell09', 'gmail.com'].join('@');
+    document.getElementById('mail').href =
+      'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address) + '&su=Portfolio%20enquiry';
+  </script>
+</body>
+</html>
